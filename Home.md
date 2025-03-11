@@ -9,7 +9,7 @@ Some of the API documentation below does not rely on authentication (see 'Data M
 ### API Documentation
 - [Data Manager](https://github.com/Ecotrust/mp-data-manager/wiki/MP-Data-Manager-API-Documentation)
 - Visualize (Coming soon!)
-- Drawings (Coming soon!)
+- [Drawings](https://github.com/Ecotrust/mp-drawing/blob/main/API.md)
 - [Map Groups](https://github.com/Ecotrust/marco-map_groups/blob/main/docs/API_map_groups.md)
 
 ### RPC
