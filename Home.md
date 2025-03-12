@@ -11,7 +11,7 @@ Some of the API documentation below does not rely on authentication (see 'Data M
    - This module manages organizing themes and layers as presented on the map ('visualize') tool. 
    - Use this API to query for querying all publicly available layers/themes for all information related to how to display them and how to organize them.
    - This module is actively being replaced by MP-Layers. Once complete, that API will supersede this, but for now it is backward compatible, and this API doc should work for portals using either module.
-- Visualize (Coming soon!)
+- [Visualize](https://github.com/Ecotrust/mp-visualize/blob/mida/API.md) (Coming soon!)
    - This module is primarily focused on presenting the map view to the user, but it hosts some custom models as well, including user-saved bookmarks and user-imported layers.
    - Use this API to query for a user's Bookmarks or Imported layers.
 - [Drawings](https://github.com/Ecotrust/mp-drawing/blob/main/API.md)
