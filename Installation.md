@@ -63,7 +63,7 @@ git clone https://github.com/Ecotrust/wco-offshore-portal.git
 ```
 ## Install Dependencies
 ```
-sudo apt install git postgresql postgresql-contrib postgis libjpeg-dev redis-server python3-venv -y
+sudo apt install git postgresql postgresql-contrib postgis libjpeg-dev redis-server python3-venv python3-pip libgdal-dev -y
 ```
 ### Ubuntu 22.04 (Jammy)
 ```
@@ -75,5 +75,64 @@ sudo apt install postgresql-server-dev-16
 ```
 ### More dependencies (these may be required and were in past installation documentation)
 ```
-sudo apt install python3 python3-dev python3-virtualenv python3-pip gdal-bin python3-gdal libgdal-dev
+sudo apt install python3 python3-dev python3-virtualenv  gdal-bin python3-gdal 
 ```
+
+## Python Virtual Environment
+It is recommended you use a Python Virtual Environment to encapsulate all of the python dependencies
+### If installing a dev environment on a local VM
+IT IS VERY IMPORTANT THAT THE `env/` DIRECTORY IS NOT SHARED WITH YOUR HOST. There will be a LOT of permissions problems if you ever need to update your libraries. Instead, store them just before the shared directories:
+```
+cd /usr/local/apps/
+python3 -m venv env
+source /usr/local/apps/env/bin/activate
+```
+### Else:
+```
+cd /usr/local/apps/madrona-portal/
+python3 -m venv env
+source /usr/local/apps/madrona-portal/env/bin/activate
+```
+
+### Libraries
+Install the required stack from `requirements.txt`
+```
+pip install -r /usr/local/apps/madrona-portal/requirements.txt
+```
+
+Then, install your Madrona companion modules:
+```
+pip install -e /usr/local/apps/madrona-portal/apps/django_url_shortener/url_short/
+pip install -e /usr/local/apps/madrona-portal/apps/madrona-analysistools/
+pip install -e /usr/local/apps/madrona-portal/apps/madrona-features/
+pip install -e /usr/local/apps/madrona-portal/apps/madrona-manipulators/
+pip install -e /usr/local/apps/madrona-portal/apps/madrona-scenarios/
+pip install -e /usr/local/apps/madrona-portal/apps/marco-map_groups/
+pip install -e /usr/local/apps/madrona-portal/apps/mp-accounts/
+pip install -e /usr/local/apps/madrona-portal/apps/mp-data-manager/
+pip install -e /usr/local/apps/madrona-portal/apps/mp-layers/
+pip install -e /usr/local/apps/madrona-portal/apps/mp-drawing/
+pip install -e /usr/local/apps/madrona-portal/apps/mp-explore/
+pip install -e /usr/local/apps/madrona-portal/apps/mp-proxy/
+pip install -e /usr/local/apps/madrona-portal/apps/mp-visualize/
+pip install -e /usr/local/apps/madrona-portal/apps/p97-nursery/
+```
+
+Next, install your preconfigured Madrona-Portal project, if you cloned one:
+```
+pip install -e /usr/local/apps/madrona-portal/apps/mida-portal/
+pip install -e /usr/local/apps/madrona-portal/apps/wcoa/
+pip install -e /usr/local/apps/madrona-portal/apps/wc-offshore-portal/
+```
+
+Finally, we need to sync numpy and gdal versions:
+```
+pip uninstall numpy
+gdal-config --version
+```
+
+Based on the result of that last command, you will get a version number like `3.4.1`. Attempt to install the largest version of pygdal that does not push past this minor version, for example:
+```
+pip install "pygdal<3.4.2"
+```
+
