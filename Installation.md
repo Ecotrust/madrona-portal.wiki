@@ -61,4 +61,19 @@ git clone https://github.com/Ecotrust/mida-portal.git
 git clone https://github.com/Ecotrust/wcoa.git
 git clone https://github.com/Ecotrust/wco-offshore-portal.git
 ```
-
+## Install Dependencies
+```
+sudo apt install git postgresql postgresql-contrib postgis libjpeg-dev redis-server python3-venv -y
+```
+### Ubuntu 22.04 (Jammy)
+```
+sudo apt install postgresql-server-dev-14
+```
+### Ubuntu 24.04 (Noble)
+```
+sudo apt install postgresql-server-dev-16
+```
+### More dependencies (these may be required and were in past installation documentation)
+```
+sudo apt install python3 python3-dev python3-virtualenv python3-pip gdal-bin python3-gdal libgdal-dev
+```
