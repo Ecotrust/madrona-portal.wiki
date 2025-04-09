@@ -37,13 +37,28 @@ mkdir /usr/local/apps/
 cd /usr/local/apps
 git clone https://github.com/Ecotrust/madrona-portal.git
 cd madrona-portal/apps/
-git clone https://github.com/Ecotrust/
-git clone https://github.com/Ecotrust/
-git clone https://github.com/Ecotrust/
-git clone https://github.com/Ecotrust/
-git clone https://github.com/Ecotrust/
-git clone https://github.com/Ecotrust/
-git clone https://github.com/Ecotrust/
-git clone https://github.com/Ecotrust/
-git clone https://github.com/Ecotrust/
-git clone https://github.com/Ecotrust/
+git clone https://github.com/Ecotrust/django_url_shortener.git
+git clone https://github.com/Ecotrust/madrona-analysistools.git
+git clone https://github.com/Ecotrust/madrona-features.git
+git clone https://github.com/Ecotrust/madrona-manipulators.git
+git clone https://github.com/Ecotrust/madrona-scenarios.git
+git clone https://github.com/Ecotrust/marco-map_groups.git
+git clone https://github.com/Ecotrust/mp-accounts.git
+git clone https://github.com/Ecotrust/mp-data-manager.git
+git clone https://github.com/Ecotrust/mp-drawing.git
+git clone https://github.com/Ecotrust/mp-explore.git
+git clone https://github.com/Ecotrust/mp-layers.git
+git clone https://github.com/Ecotrust/mp-proxy.git
+git clone https://github.com/Ecotrust/mp-visualize.git
+git clone https://github.com/Ecotrust/p97-nursery.git
+```
+Then, depending on if you want to install a pre-configured instance, grab the appropriate module:
+* `mida-portal`: Mid-Atlantic Regional Council on the Ocean (MARCO) Ocean Data Portal
+* `wcoa`: West Coast Ocean Alliance (WCOA) Ocean Data Portal
+* `wc-offshore-portal`: OROWindMap
+```
+git clone https://github.com/Ecotrust/mida-portal.git
+git clone https://github.com/Ecotrust/wcoa.git
+git clone https://github.com/Ecotrust/wco-offshore-portal.git
+```
+
