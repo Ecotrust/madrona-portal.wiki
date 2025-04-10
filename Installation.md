@@ -140,10 +140,11 @@ pip install "pygdal<3.4.2"
 Choose an appropriate database name and primary username. In the commands below, replace the following values with your own:
 * Database Name: `<DBNAME>`
 * Database User Name: `<DBUSER>`
+* Database User Password: `<DBPASSWORD>`
 * You will NOT use `<` or `>` around your names below.
 
 ## Production Installs
-Create your user, your database, and initialize the DB for postgis:
+Create your user, your database, and initialize the DB for postgis. After the first command, you will be prompted to provide `<DBPASSWORD>`
 ```
 sudo -u createuser -s -P <DBUSER>
 sudo -u postgres createdb -O <DBUSER> <DBNAME>
@@ -186,3 +187,25 @@ sudo service postgresql restart
 ```
 sudo -u postgres psql <DBNAME> < ./path/to/SQL/file.sql
 ```
+
+## Configure Django Settings
+Create your static and media folders: 'media' will hold files uploaded via your app from users and administrators. 'static' will be used on production servers to aggregate all javascript, css, images, and other static files into one place so that an application server can serve them.
+```
+mkdir /usr/local/apps/madrona_portal_media
+mkdir /usr/local/apps/madrona_portal_static
+```
+
+Create your settings file:
+1. Copy the file `./madrona-portal/marco/config.ini.template` to `./madrona-portal/marco/config.ini` (drop `.template`)
+1. modify `MEDIA_ROOT` to point to your media folder: `MEDIA_ROOT = /usr/local/apps/madrona-portal_media`
+1. modify `STATIC_CORE` to point to your static folder: `STATIC_CORE = /usr/local/apps/madrona-portal_static`
+1. ensure `STATIC_ROOT`points at madrona's static dir: `STATIC_ROOT = /usr/local/apps/madrona-portal/marco/static
+1. Update your `[DATABASE]` settings to match your values above:
+   * `USER = <DBUSER>`
+   * `NAME = <DBNAME>`
+   * `PASSWORD = <DBPASSWORD>`  <-- not needed for development using 'postgres' user
+1. Many of the other values will work as is, but some are dummy content that you should correct to match your use-case
+   * A separate document reviewing the settings for Madrona Portal is in the works
+
+
+
