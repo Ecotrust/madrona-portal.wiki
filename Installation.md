@@ -197,15 +197,37 @@ mkdir /usr/local/apps/madrona_portal_static
 
 Create your settings file:
 1. Copy the file `./madrona-portal/marco/config.ini.template` to `./madrona-portal/marco/config.ini` (drop `.template`)
-1. modify `MEDIA_ROOT` to point to your media folder: `MEDIA_ROOT = /usr/local/apps/madrona-portal_media`
-1. modify `STATIC_CORE` to point to your static folder: `STATIC_CORE = /usr/local/apps/madrona-portal_static`
-1. ensure `STATIC_ROOT`points at madrona's static dir: `STATIC_ROOT = /usr/local/apps/madrona-portal/marco/static
-1. Update your `[DATABASE]` settings to match your values above:
+1. `[APP]`
+   1. if you are deploying to a production server, set `DEBUG = False`
+   1. Replace `SECRET_KEY` by mashing a bunch of gibberish in
+   1. modify `MEDIA_ROOT` to point to your media folder: `MEDIA_ROOT = /usr/local/apps/madrona-portal_media`
+   1. modify `STATIC_CORE` to point to your static folder: `STATIC_CORE = /usr/local/apps/madrona-portal_static`
+   1. ensure `STATIC_ROOT`points at madrona's static dir: `STATIC_ROOT = /usr/local/apps/madrona-portal/marco/static`
+   1. If you have these values, plug in your keys for Google Analytics (`GA_ACCOUNT`) and `RECAPTCHA...`
+
+1. `[DATABASE]`
    * `USER = <DBUSER>`
    * `NAME = <DBNAME>`
    * `PASSWORD = <DBPASSWORD>`  <-- not needed for development using 'postgres' user
 1. Many of the other values will work as is, but some are dummy content that you should correct to match your use-case
    * A separate document reviewing the settings for Madrona Portal is in the works
 
+
+If you are using an existing project, be sure to capture that under `[APP]`:
+* For `MARCO`:
+```
+PROJECT_APP = mida
+PROJECT_SETTINGS_FILE = True
+```
+* For `WCOA`:
+```
+PROJECT_APP = wcoa
+PROJECT_SETTINGS_FILE = True
+```
+* For `OROWindMap`:
+```
+PROJECT_APP = offshore
+PROJECT_SETTINGS_FILE = True
+```
 
 
