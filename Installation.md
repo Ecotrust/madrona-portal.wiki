@@ -136,3 +136,53 @@ Based on the result of that last command, you will get a version number like `3.
 pip install "pygdal<3.4.2"
 ```
 
+## Create Database
+Choose an appropriate database name and primary username. In the commands below, replace the following values with your own:
+* Database Name: `<DBNAME>`
+* Database User Name: `<DBUSER>`
+* You will NOT use `<` or `>` around your names below.
+
+## Production Installs
+Create your user, your database, and initialize the DB for postgis:
+```
+sudo -u createuser -s -P <DBUSER>
+sudo -u postgres createdb -O <DBUSER> <DBNAME>
+sudo -u postgres psql -c "CREATE EXTENSION postgis; CREATE EXTENSION postgis_topology;" <DBNAME>
+```
+
+### Update Database User Privileges
+Depending on whether you installed PostgreSQL v14 (for Ubuntu 22.04) or v16 (24.04), adjust the version number below accordingly:
+```
+sudo vim /etc/postgresql/16/main/pg_hba.conf
+```
+Edit the file near the bottom (section `# "local" if for Unix domain socket connections only`) so that you have a line like:
+```
+local    <DBNAME>     <DBUSER>                            password
+```
+
+## Development Installs (cheater path)
+When security isn't a huge issue, we can just use PostgreSQL's built-in `postgres` user
+You will still need to think up a good `<DBNAME>`, though:
+```
+sudo -u postgres createdb -O postgres <DBNAME>
+sudo -u postgres psql -c "CREATE EXTENSION postgis; CREATE EXTENSION postgis_topology;" <DBNAME>
+```
+### Update Database User Privileges
+Depending on whether you installed PostgreSQL v14 (for Ubuntu 22.04) or v16 (24.04), adjust the version number below accordingly:
+```
+sudo vim /etc/postgresql/16/main/pg_hba.conf
+```
+Edit the line below `# Database administrative login by Unix domain socket` so that `postgres` user uses the `trust` METHOD:
+```
+local    all     postgres                            trust
+```
+
+## Restart PostgreSQL Service
+```
+sudo service postgresql restart
+```
+
+## Migrating old .sql in (if rebuilding from old data)
+```
+sudo -u postgres psql <DBNAME> < ./path/to/SQL/file.sql
+```
