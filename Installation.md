@@ -73,9 +73,9 @@ sudo apt install postgresql-server-dev-14
 ```
 sudo apt install postgresql-server-dev-16
 ```
-### More dependencies (these may be required and were in past installation documentation)
+### More possible dependencies (these may be required and were in past installation documentation)
 ```
-sudo apt install python3 python3-dev python3-virtualenv  gdal-bin python3-gdal 
+sudo apt install gdal-bin python3-gdal 
 ```
 
 ## Python Virtual Environment
