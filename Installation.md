@@ -230,4 +230,25 @@ PROJECT_APP = offshore
 PROJECT_SETTINGS_FILE = True
 ```
 
+## Initial Data
+TODO.
+
+## Final Organization
+Ensure that you have your python virtual environment activated and then `cd /usr/local/apps/madrona-portal/marco`. You should be next to a file called `manage.py`
+
+```
+python3 manage.py makemigrations
+python3 manage.py migrate
+python3 manage.py collectstatic
+python3 manage.py compress --force
+````
+
+You should now be set up to run your site.
+
+If you are doing this on a local development machine, you should be able to run the following (if settings `DEBUG=True`):
+```
+python3 manage.py runserver 0.0.0.0:8000
+```
+You should now be able to see your site at http://localhost:8000/
+
 
