@@ -1,9 +1,5 @@
 # Installation on Ubuntu 22.04+
 
-## Requirements
-* git
-* python
-
 ## For Local Development (from Windows, Mac, or Linux):
 It is recommended that you do any development in a VM -- this will also solve for developing on an operating system that is NOT Ubuntu.
 The maintainers of this repo prefer to use Vagrant to bootstrap creating the VM. You will find a Vagrantfile in this repo.
@@ -14,7 +10,13 @@ The maintainers of this repo prefer to use Vagrant to bootstrap creating the VM.
 
 Once you code is cloned (below) and you Vagrantfile is configured, run `vagrant up` to turn your VM on, then `vagrant ssh` to connect to your VM's command line.
 
-### Setting up your new VM
+### WARNING
+At the time of this writing, the Vagrantfile creates `/usr/local/apps/madrona_portal/` on your VM guest, instead of "madrona-portal" (as is on your VM host). Please adjust your Vagrantfile or your commands (after 'Cloning the code') and remember this difference when debugging any issues. There may also be references to the companion apps being installed to `/usr/local/apps/madrona-apps` rather than the `apps` directory in your `madrona-portal` module. It is recommended you adjust your Vagrantfile as necessary.
+
+## Setting up your new VM
+
+If you are not using Vagrant, or you don't have a local copy of madrona-portal synced to load at /usr/local/apps/madrona-portal, run 'sudo mkdir /usr/local/apps/' first.
+
 ```
 sudo apt update
 sudo apt upgrade
@@ -22,8 +24,22 @@ cd /usr/local/apps
 sudo chown vagrant ./
 ```
 
-### WARNING
-At the time of this writing, the Vagrantfile creates `/usr/local/apps/madrona_portal/` on your VM guest, instead of "madrona-portal" (as is on your VM host). Please adjust your Vagrantfile or your commands (after 'Cloning the code') and remember this difference when debugging any issues. There may also be references to the companion apps being installed to `/usr/local/apps/madrona-apps` rather than the `apps` directory in your `madrona-portal` module. It is recommended you adjust your Vagrantfile as necessary.
+## Install Dependencies
+```
+sudo apt install git postgresql postgresql-contrib postgis libjpeg-dev redis-server python3-venv python3-pip libgdal-dev -y
+```
+### Ubuntu 22.04 (Jammy)
+```
+sudo apt install postgresql-server-dev-14
+```
+### Ubuntu 24.04 (Noble)
+```
+sudo apt install postgresql-server-dev-16
+```
+### More possible dependencies (these may be required and were in past installation documentation)
+```
+sudo apt install gdal-bin python3-gdal 
+```
 
 ## Cloning the code
 
@@ -60,22 +76,6 @@ Then, depending on if you want to install a pre-configured instance, grab the ap
 git clone https://github.com/Ecotrust/mida-portal.git
 git clone https://github.com/Ecotrust/wcoa.git
 git clone https://github.com/Ecotrust/wco-offshore-portal.git
-```
-## Install Dependencies
-```
-sudo apt install git postgresql postgresql-contrib postgis libjpeg-dev redis-server python3-venv python3-pip libgdal-dev -y
-```
-### Ubuntu 22.04 (Jammy)
-```
-sudo apt install postgresql-server-dev-14
-```
-### Ubuntu 24.04 (Noble)
-```
-sudo apt install postgresql-server-dev-16
-```
-### More possible dependencies (these may be required and were in past installation documentation)
-```
-sudo apt install gdal-bin python3-gdal 
 ```
 
 ## Python Virtual Environment
