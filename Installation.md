@@ -15,7 +15,7 @@ At the time of this writing, the Vagrantfile creates `/usr/local/apps/madrona_po
 
 ## Setting up your new VM
 
-If you are not using Vagrant, or you don't have a local copy of madrona-portal synced to load at /usr/local/apps/madrona-portal, run 'sudo mkdir /usr/local/apps/' first.
+If you are not using Vagrant, or you don't have a local copy of madrona-portal synced to load at /usr/local/apps/madrona-portal, run `sudo mkdir /usr/local/apps/` first.
 
 ```
 sudo apt update
