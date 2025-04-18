@@ -26,19 +26,15 @@ sudo chown vagrant ./
 
 ## Install Dependencies
 ```
-sudo apt install git postgresql postgresql-contrib postgis libjpeg-dev redis-server python3-venv python3-pip libgdal-dev -y
+sudo apt install git postgresql postgresql-contrib postgis libjpeg-dev redis-server python3-venv python3-pip libgdal-dev gdal-bin python3-gdal -y
 ```
 ### Ubuntu 22.04 (Jammy)
 ```
-sudo apt install postgresql-server-dev-14
+sudo apt install postgresql-server-dev-14 -y
 ```
 ### Ubuntu 24.04 (Noble)
 ```
-sudo apt install postgresql-server-dev-16
-```
-### More possible dependencies (these may be required and were in past installation documentation)
-```
-sudo apt install gdal-bin python3-gdal 
+sudo apt install postgresql-server-dev-16 -y
 ```
 
 ## Cloning the code
