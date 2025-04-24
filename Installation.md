@@ -125,15 +125,19 @@ pip install -e /usr/local/apps/madrona-portal/apps/wcoa/
 pip install -e /usr/local/apps/madrona-portal/apps/wc-offshore-portal/
 ```
 
-Finally, we need to sync numpy and gdal versions:
+### Install GDAL for Python:
+#### For Ubuntu 22.04 and below:
 ```
 pip uninstall numpy
 gdal-config --version
 ```
-
 Based on the result of that last command, you will get a version number like `3.4.1`. Attempt to install the largest version of pygdal that does not push past this minor version, for example:
 ```
 pip install "pygdal<3.4.2"
+```
+#### For Ubuntu 24.04+
+```
+pip install "GDAL==$(gdal-config --version)"
 ```
 
 ## Create Database
