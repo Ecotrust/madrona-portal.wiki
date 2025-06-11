@@ -133,11 +133,11 @@ gdal-config --version
 ```
 Based on the result of that last command, you will get a version number like `3.4.1`. Attempt to install the largest version of pygdal that does not push past this minor version, for example:
 ```
-pip install "pygdal<3.4.2"
+pip install "pygdal<3.4.2" --no-cache-dir
 ```
 #### For Ubuntu 24.04+
 ```
-pip install "GDAL==$(gdal-config --version)"
+pip install "GDAL==$(gdal-config --version)" --no-cache-dir
 ```
 
 ## Create Database
