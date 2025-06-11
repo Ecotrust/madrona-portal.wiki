@@ -150,7 +150,7 @@ Choose an appropriate database name and primary username. In the commands below,
 ## Production Installs
 Create your user, your database, and initialize the DB for postgis. After the first command, you will be prompted to provide `<DBPASSWORD>`
 ```
-sudo -u createuser -s -P <DBUSER>
+sudo createuser -s -P <DBUSER>
 sudo -u postgres createdb -O <DBUSER> <DBNAME>
 sudo -u postgres psql -c "CREATE EXTENSION postgis; CREATE EXTENSION postgis_topology;" <DBNAME>
 ```
