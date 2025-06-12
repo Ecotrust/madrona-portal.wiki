@@ -58,7 +58,7 @@ git clone https://github.com/Ecotrust/madrona-analysistools.git
 git clone https://github.com/Ecotrust/madrona-features.git
 git clone https://github.com/Ecotrust/madrona-manipulators.git
 git clone https://github.com/Ecotrust/madrona-scenarios.git
-git clone https://github.com/Ecotrust/marco-map_groups.git
+git clone https://github.com/Ecotrust/mp-map-groups.git
 git clone https://github.com/Ecotrust/mp-accounts.git
 git clone https://github.com/Ecotrust/mp-data-manager.git
 git clone https://github.com/Ecotrust/mp-drawing.git
@@ -107,7 +107,7 @@ pip install -e /usr/local/apps/madrona-portal/apps/madrona-analysistools/
 pip install -e /usr/local/apps/madrona-portal/apps/madrona-features/
 pip install -e /usr/local/apps/madrona-portal/apps/madrona-manipulators/
 pip install -e /usr/local/apps/madrona-portal/apps/madrona-scenarios/
-pip install -e /usr/local/apps/madrona-portal/apps/marco-map_groups/
+pip install -e /usr/local/apps/madrona-portal/apps/mp-map-groups/
 pip install -e /usr/local/apps/madrona-portal/apps/mp-accounts/
 pip install -e /usr/local/apps/madrona-portal/apps/mp-data-manager/
 pip install -e /usr/local/apps/madrona-portal/apps/mp-layers/
