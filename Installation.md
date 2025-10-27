@@ -75,7 +75,7 @@ Then, depending on if you want to install a pre-configured instance, grab the ap
 ```
 git clone https://github.com/Ecotrust/mida-portal.git
 git clone https://github.com/Ecotrust/wcoa.git
-git clone https://github.com/Ecotrust/wco-offshore-portal.git
+git clone https://github.com/Ecotrust/wc-offshore-portal.git
 ```
 
 ## Python Virtual Environment
