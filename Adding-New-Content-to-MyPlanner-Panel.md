@@ -1,3 +1,5 @@
+**For up-to-date info:** please review [the mp-visualize wiki here](https://github.com/Ecotrust/mp-visualize/wiki).
+
 In 2025 efforts began to move this logic away from coding everything in the mp-visualize repo.
 
 In the `survey_module` branch (and hopefully in `main` by the time you read this) there is a setting called `PLANNER_APPS` in `madrona-portal/marco/marco/settings.py`.
